@@ -8,7 +8,7 @@ import { useToast } from "@/hooks/use-toast";
 import {
   Shield, Users, Church, Building2, BookOpen,
   LogOut, ChevronRight, Lock, Megaphone,
-  GraduationCap, Globe, Heart, ShoppingBag, ClipboardCheck, HeartHandshake, Mail
+  GraduationCap, Globe, Heart, ShoppingBag, ClipboardCheck, HeartHandshake, Mail, Home
 } from "lucide-react";
 
 const DashboardCard = ({ icon: Icon, label, desc, color, onClick, badge }: {
@@ -104,6 +104,7 @@ const AdminDashboard = () => {
     admin_sueco:                 "Admin SUECO",
     admin_ctpad:                 "Admin CTPAD",
     admin_boutique:              "Admin Boutique",
+    gestionnaire_site:           "Gestionnaire du site",
   }[role] || role);
 
   const getRoleBadgeColor = (role: string) => ({
@@ -119,6 +120,7 @@ const AdminDashboard = () => {
     admin_sueco:                 "bg-lime-100 text-lime-700 border border-lime-200",
     admin_ctpad:                 "bg-fuchsia-100 text-fuchsia-700 border border-fuchsia-200",
     admin_boutique:              "bg-sky-100 text-sky-700 border border-sky-200",
+    gestionnaire_site:           "bg-purple-100 text-purple-700 border border-purple-200",
   }[role] || "bg-gray-100 text-gray-700");
 
   return (
@@ -156,6 +158,7 @@ const AdminDashboard = () => {
             <>
               <SectionTitle>Administration générale</SectionTitle>
               <div className="grid md:grid-cols-2 gap-4 mb-2">
+                <DashboardCard icon={Home} label="Page d'accueil" desc="Mot du Président, actualités, stations, événements et bande passante" color="text-purple-600 bg-purple-50" onClick={() => navigate("/admin/accueil")} />
                 <DashboardCard icon={Shield} label="Utilisateurs" desc="Gérer rôles, accès et blocages" color="text-red-600 bg-red-50" onClick={() => navigate("/admin/users")} />
                 <DashboardCard icon={Church} label="Consistoires" desc="Créer et gérer les consistoires" color="text-green-600 bg-green-50" onClick={() => navigate("/admin/consistoires")} />
                 <DashboardCard icon={ClipboardCheck} label="Validation des publications" desc="Vérifier et valider les annonces des départements, champs, paroisses et consistoires" color="text-amber-600 bg-amber-50" onClick={() => navigate("/admin/validation-annonces")} badge={pendingCount} />
@@ -352,6 +355,18 @@ const AdminDashboard = () => {
               <SectionTitle>Boutique & Dons</SectionTitle>
               <div className="grid md:grid-cols-1 gap-4">
                 <DashboardCard icon={ShoppingBag} label="Boutique & Dons" desc="Gérer articles, commandes et dons reçus" color="text-sky-600 bg-sky-50" onClick={() => navigate("/admin/boutique")} />
+              </div>
+            </div>
+          )}
+
+          {/* ══════════════════════════════════════
+              GESTIONNAIRE DU SITE
+          ══════════════════════════════════════ */}
+          {roles.some(r => r.role === "gestionnaire_site") && !isAdminGeneral && (
+            <div className="mb-8">
+              <SectionTitle>Site internet</SectionTitle>
+              <div className="grid md:grid-cols-1 gap-4">
+                <DashboardCard icon={Home} label="Page d'accueil" desc="Mot du Président, actualités, stations, événements et bande passante" color="text-purple-600 bg-purple-50" onClick={() => navigate("/admin/accueil")} />
               </div>
             </div>
           )}

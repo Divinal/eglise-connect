@@ -6,6 +6,8 @@ import { Link } from "react-router-dom";
 import { FileText, Book, BookOpen, Calendar, Users, ChevronRight, Radio, Clock, MapPin, Music } from "lucide-react";
 import heroImage from "@/assets/hero-church.jpg";
 import { useEffect, useRef, useState } from "react";
+import { formatDate, useAccueilBlocs, useActualites } from "@/hooks/useAccueil";
+import { CONTENUS_DEFAUT } from "@/lib/accueilDefaults";
 
 const STATS = [
   { value: 652,     suffix: "+", label: "Serviteurs" },
@@ -45,28 +47,6 @@ function StatCard({ value, suffix, label, started }: { value: number; suffix: st
   );
 }
 
-const sampleNews = [
-  {
-    title: "Conférence annuelle des jeunes",
-    date: "15 Juin 2023",
-    image: heroImage,
-    excerpt: "Notre conférence annuelle des jeunes a été un grand succès avec plus de 300 participants...",
-  },
-  {
-    title: "Programme d'aide communautaire",
-    date: "3 Mai 2023",
-    image: heroImage,
-    excerpt: "Notre programme d'aide a pu fournir de la nourriture et des fournitures à plus de 150 familles...",
-  },
-  {
-    title: "Réunion du Synode",
-    date: "22 Avril 2023",
-    image: heroImage,
-    excerpt: "Le synode s'est réuni pour discuter des orientations futures et des projets de développement...",
-  },
-];
-
-
 const documents = [
   { icon: <FileText className="h-4 w-4 text-red-500" />, label: "Guide Biblique", href: "/boutique" },
   { icon: <FileText className="h-4 w-4 text-red-500" />, label: "Versets Bibliques", href: "#" },
@@ -74,20 +54,17 @@ const documents = [
   { icon: <Book className="h-4 w-4 text-primary" />, label: "Lire la Bible en ligne", href: "/doc/Labible.pdf", target: "_blank" },
 ];
 
-const STATIONS_MISS = [
-  { image: "/images/images/ngouedi.jpg",    lieu: "Ngouedi",       desc: "Consistoire du Pool — l'une des premières stations fondées par les missionnaires de la SMEP." },
-  { image: "/images/stations/kolo.jpg",     lieu: "Kolo",          desc: "Consistoire des Plateaux — station historique au cœur du pays." },
-  { image: "/images/stations/loutete.jpg",  lieu: "Loutété",       desc: "Consistoire du Niari — rayonnement évangélique dans le Sud." },
-  { image: "/images/stations/station4.jpg", lieu: "Autre Station", desc: "" },
-];
-
-const EVENEMENTS_EEC = [
-  { image: "/images/evenements/centenaire-eec.jpg",  titre: "Le Centenaire de l'EEC",                     annee: "1909 – 2009", desc: "Célébration du centenaire de la présence évangélique au Congo." },
-  { image: "/images/evenements/centenaire-kolo.jpg", titre: "Centenaire de KOLO & Cinquantenaire du CBE", annee: "",            desc: "Double anniversaire marquant l'histoire des missions et du CBE." },
-  { image: "/images/evenements/autres.jpg",          titre: "Autres Grands Événements",                   annee: "",            desc: "Conventions, jubilés et rassemblements nationaux de l'EEC." },
-];
-
+// Président, actualités, découverte, stations et événements se modifient dans /admin/accueil
 const Index = () => {
+  const { data: blocs, isError: blocsErreur } = useAccueilBlocs();
+  const { data: actualites, isLoading: actualitesChargement } = useActualites(3);
+  const contenus = blocs ?? (blocsErreur ? CONTENUS_DEFAUT : []);
+  const president = contenus.find(c => c.section === "president");
+  const decouverte = contenus.find(c => c.section === "decouverte");
+  const bureau = contenus.find(c => c.section === "bureau");
+  const stations = contenus.filter(c => c.section === "station");
+  const evenements = contenus.filter(c => c.section === "evenement");
+
   const statsRef = useRef<HTMLDivElement>(null);
   const [statsStarted, setStatsStarted] = useState(false);
   const [showMoreStations, setShowMoreStations] = useState(false);
@@ -119,42 +96,45 @@ const Index = () => {
             <div className="lg:col-span-2 space-y-10">
 
               {/* Mot du Président */}
+              {president && (
               <div className="bg-card rounded-xl border border-border p-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
                   <img
-                    src="/images/images/presidentEglise.jpg"
+                    src={president.image_url || heroImage}
                     alt="Le Président"
                     className="rounded-lg shadow w-full object-cover aspect-square"
                     onError={(e) => { (e.target as HTMLImageElement).src = heroImage; }}
                   />
                   <div>
                     <h2 className="font-display text-xl font-bold text-primary mb-3">
-                      Mot de bienvenue par le Président
+                      {president.titre}
                     </h2>
-                    <p className="text-muted-foreground text-sm leading-relaxed mb-3">
-                      Bien-aimés frères et sœurs en Christ, c'est avec une joie profonde et un cœur
-                      rempli de gratitude que je vous accueille en ce lieu saint, la maison de notre
-                      Seigneur. Au nom de l'église évangélique du Congo, je vous dis : <em>Mbote na bino nyonso!</em>
+                    <p className="text-muted-foreground text-sm leading-relaxed mb-3 whitespace-pre-line">
+                      {president.texte}
                     </p>
-                    <h4 className="font-semibold text-foreground text-sm mb-1">Encouragement et inspiration</h4>
-                    <p className="text-muted-foreground text-sm leading-relaxed">
-                      Dans notre Congo bien-aimé, nous sommes appelés à être des lumières dans un monde
-                      en quête d'espoir. Que notre foi soit un phare qui guide nos pas, que notre amour
-                      soit un témoignage vivant de la présence de Christ en nous.
+                    {president.sous_titre && (
+                      <h4 className="font-semibold text-foreground text-sm mb-1">{president.sous_titre}</h4>
+                    )}
+                    <p className="text-muted-foreground text-sm leading-relaxed whitespace-pre-line">
+                      {president.texte_2}
                     </p>
                   </div>
                 </div>
               </div>
+              )}
 
               {/* Dernières Actualités */}
               <div>
                 <h2 className="font-display text-2xl font-bold text-primary mb-6">Dernières Actualités</h2>
                 <div className="space-y-4">
-                  {sampleNews.map((news, i) => (
-                    <div key={i} className="animate-fade-in" style={{ animationDelay: `${i * 100}ms` }}>
-                      <InfoCard {...news} />
-                    </div>
+                  {actualites?.map((a, i) => (
+                    <Link key={a.id} to={`/blog/${a.id}`} className="block animate-fade-in" style={{ animationDelay: `${i * 100}ms` }}>
+                      <InfoCard title={a.titre} date={formatDate(a.date_publication)} image={a.image_url || heroImage} excerpt={a.texte ?? ""} />
+                    </Link>
                   ))}
+                  {!actualites?.length && !actualitesChargement && (
+                    <p className="text-sm text-muted-foreground">Aucune actualité pour le moment.</p>
+                  )}
                 </div>
                 <div className="mt-6">
                   <Link
@@ -167,31 +147,32 @@ const Index = () => {
               </div>
 
               {/* A la découverte de l'EEC */}
+              {decouverte && (
               <div className="text-center">
                 <h2 className="font-display text-3xl font-bold text-primary mb-4">
-                  A la découverte de l'EEC
+                  {decouverte.titre}
                 </h2>
-                <p className="text-muted-foreground leading-relaxed">
-                  L'Église Évangélique du Congo est une institution spirituelle et sociale clé en
-                  République du Congo. Forte de son héritage missionnaire, elle continue d'influencer
-                  la vie religieuse et socioculturelle du pays à travers la prédication de l'Évangile
-                  et ses actions en faveur de la communauté.
+                <p className="text-muted-foreground leading-relaxed whitespace-pre-line">
+                  {decouverte.texte}
                 </p>
               </div>
+              )}
 
               {/* Image Bureau synodal */}
+              {bureau && (
               <div className="rounded-xl overflow-hidden bg-muted aspect-video relative">
                 <img
-                  src="/images/images/bureauSyn.jpg"
-                  alt="Le Bureau synodal"
+                  src={bureau.image_url || heroImage}
+                  alt={bureau.titre}
                   className="w-full h-full object-cover"
                   onError={(e) => { (e.target as HTMLImageElement).src = heroImage; }}
                 />
                 <div className="absolute bottom-0 left-0 right-0 bg-black/50 text-white px-5 py-3">
-                  <p className="font-semibold text-sm">Le Bureau synodal</p>
-                  <p className="text-xs text-white/80">Les membres du nouveau bureau synodal élu lors du dernier congrès Synodal pour un mandat de 5 ans.</p>
+                  <p className="font-semibold text-sm">{bureau.titre}</p>
+                  <p className="text-xs text-white/80">{bureau.texte}</p>
                 </div>
               </div>
+              )}
 
             </div>
 
@@ -435,27 +416,27 @@ const Index = () => {
               </p>
 
               <div className="space-y-4">
-                {STATIONS_MISS.slice(0, showMoreStations ? STATIONS_MISS.length : 3).map((s, i) => (
-                  <div key={i} className="rounded-lg overflow-hidden border border-border">
+                {stations.slice(0, showMoreStations ? stations.length : 3).map((s) => (
+                  <div key={s.id} className="rounded-lg overflow-hidden border border-border">
                     <div className="relative">
                       <img
-                        src={s.image}
-                        alt={s.lieu}
+                        src={s.image_url || heroImage}
+                        alt={s.titre}
                         className="w-full aspect-video object-cover"
                         onError={(e) => { (e.target as HTMLImageElement).src = heroImage; }}
                       />
                       <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent px-3 py-2">
-                        <p className="text-white font-semibold text-sm">{s.lieu}</p>
+                        <p className="text-white font-semibold text-sm">{s.titre}</p>
                       </div>
                     </div>
-                    {s.desc && (
-                      <p className="text-xs text-muted-foreground px-3 py-2">{s.desc}</p>
+                    {s.texte && (
+                      <p className="text-xs text-muted-foreground px-3 py-2 whitespace-pre-line">{s.texte}</p>
                     )}
                   </div>
                 ))}
               </div>
 
-              {STATIONS_MISS.length > 3 && (
+              {stations.length > 3 && (
                 <button
                   onClick={() => setShowMoreStations(!showMoreStations)}
                   className="mt-4 text-sm text-primary font-semibold hover:underline flex items-center gap-1"
@@ -476,10 +457,10 @@ const Index = () => {
               </p>
 
               <div className="space-y-3">
-                {EVENEMENTS_EEC.slice(0, showMoreEvenements ? EVENEMENTS_EEC.length : 3).map((ev, i) => (
-                  <div key={i} className="flex gap-3 border border-border rounded-lg overflow-hidden">
+                {evenements.slice(0, showMoreEvenements ? evenements.length : 3).map((ev) => (
+                  <div key={ev.id} className="flex gap-3 border border-border rounded-lg overflow-hidden">
                     <img
-                      src={ev.image}
+                      src={ev.image_url || heroImage}
                       alt={ev.titre}
                       className="w-24 h-20 object-cover shrink-0"
                       onError={(e) => { (e.target as HTMLImageElement).src = heroImage; }}
@@ -489,15 +470,15 @@ const Index = () => {
                         <p className="text-[10px] text-primary font-semibold uppercase tracking-wide mb-0.5">{ev.annee}</p>
                       )}
                       <p className="text-sm font-semibold text-foreground leading-snug">{ev.titre}</p>
-                      {ev.desc && (
-                        <p className="text-xs text-muted-foreground mt-1 leading-relaxed">{ev.desc}</p>
+                      {ev.texte && (
+                        <p className="text-xs text-muted-foreground mt-1 leading-relaxed whitespace-pre-line">{ev.texte}</p>
                       )}
                     </div>
                   </div>
                 ))}
               </div>
 
-              {EVENEMENTS_EEC.length > 3 && (
+              {evenements.length > 3 && (
                 <button
                   onClick={() => setShowMoreEvenements(!showMoreEvenements)}
                   className="mt-4 text-sm text-primary font-semibold hover:underline flex items-center gap-1"

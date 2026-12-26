@@ -31,6 +31,7 @@ const ROLES = [
   { value: "admin_sueco",                 label: "Admin SUECO" },
   { value: "admin_ctpad",                 label: "Admin CTPAD" },
   { value: "admin_boutique",              label: "Admin Boutique" },
+  { value: "gestionnaire_site",           label: "Gestionnaire du site (page d'accueil)" },
 ];
 const ROLE_COLORS: Record<string,string> = {
   admin_general:              "bg-red-100 text-red-700 border-red-200",
@@ -45,6 +46,7 @@ const ROLE_COLORS: Record<string,string> = {
   admin_sueco:                "bg-lime-100 text-lime-700 border-lime-200",
   admin_ctpad:                "bg-fuchsia-100 text-fuchsia-700 border-fuchsia-200",
   admin_boutique:             "bg-sky-100 text-sky-700 border-sky-200",
+  gestionnaire_site:          "bg-purple-100 text-purple-700 border-purple-200",
 };
 const ROLE_LABELS: Record<string,string> = {
   admin_general:              "Admin Général",
@@ -59,6 +61,7 @@ const ROLE_LABELS: Record<string,string> = {
   admin_sueco:                "Admin SUECO",
   admin_ctpad:                "Admin CTPAD",
   admin_boutique:             "Admin Boutique",
+  gestionnaire_site:          "Gestionnaire du site",
 };
 
 const AdminUsersPage = () => {

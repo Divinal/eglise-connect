@@ -68,6 +68,8 @@ import TypesGroupePage from "./pages/TypesGroupePage";
 import AdminInstitutionPage from "./pages/AdminInstitutionPage";
 import AdminContenuPage from "./pages/AdminContenuPage";
 import AdminBoutiquePage from "./pages/AdminBoutiquePage";
+import AdminAccueilPage from "./pages/AdminAccueilPage";
+import BlogArticlePage from "./pages/BlogArticlePage";
 import FaireUnDonPage from "./pages/FaireUnDonPage";
 import BoutiquePage from "./pages/BoutiquePage";
 import EgliseDeProximitePage from "./pages/EgliseDeProximitePage";
@@ -97,6 +99,7 @@ const App = () => (
           <Route path="/faq" element={<FAQPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/blog" element={<BlogPage />} />
+          <Route path="/blog/:id" element={<BlogArticlePage />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/politique-confidentialite" element={<PolyticPage />} />
           <Route path="/programme-culte" element={<ProgrammeCultePage />} />
@@ -128,6 +131,7 @@ const App = () => (
 
           {/* ADMIN GÉNÉRAL */}
           <Route path="/admin" element={<AdminDashboard />} />
+          <Route path="/admin/accueil" element={<AdminAccueilPage />} />
           <Route path="/admin/validation-annonces" element={<AdminValidationPage />} />
           <Route path="/admin/messages" element={<AdminMessagesPage />} />
           <Route path="/admin/users" element={<AdminUsersPage />} />
