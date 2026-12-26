@@ -71,7 +71,7 @@ const documents = [
   { icon: <FileText className="h-4 w-4 text-red-500" />, label: "Guide Biblique", href: "/boutique" },
   { icon: <FileText className="h-4 w-4 text-red-500" />, label: "Versets Bibliques", href: "#" },
   { icon: <FileText className="h-4 w-4 text-red-500" />, label: "Bible Électronique", href: "doc/Labible.pdf", target: "_blank" },
-  { icon: <Book className="h-4 w-4 text-primary" />, label: "Lire la Bible en ligne", href: "https://emcitv.com/bible/lire-la-bible.html", target: "_blank" },
+  { icon: <Book className="h-4 w-4 text-primary" />, label: "Lire la Bible en ligne", href: "/doc/Labible.pdf", target: "_blank" },
 ];
 
 const STATIONS_MISS = [
@@ -226,12 +226,11 @@ const Index = () => {
               <div className="rounded-xl border border-border overflow-hidden shadow-sm">
                 <div className="bg-primary text-primary-foreground px-4 py-3 flex items-center gap-2">
                   <Radio className="h-4 w-4 text-gold" />
-                  <h4 className="font-display font-semibold">Nos Radio</h4>
+                  <h4 className="font-display font-semibold">Notre Radio</h4>
                 </div>
                 <div className="bg-card divide-y divide-border">
                   {[
-                    { name: "Voix Evangélique", freq: "— FM à venir" },
-                    { name: "Radio du Centenaire", freq: "— FM à venir" },
+                    { name: "Voix Evangélique", freq: "95.5 FM — Brazzaville uniquement" },
                   ].map((radio, i) => (
                     <div key={i} className="flex items-center gap-3 px-4 py-3">
                       <span className="w-7 h-7 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
